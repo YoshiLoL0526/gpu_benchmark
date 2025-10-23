@@ -19,9 +19,13 @@ Herramienta ligera para medir el rendimiento de tu dispositivo (GPU o CPU) usand
 - CUDA (si quieres ejecutar en GPU). Instala la versión de CuPy que coincide con tu versión de CUDA.
 - Dependencias (mínimas): `rich`, `numpy`, `cupy-cuda12x` (opcional), `pillow`, `pycuda`.
 
+- Gestor de paquetes: UV (se usa en este proyecto). Ver sección "Instalación" abajo para comandos.
+
 Puedes ver las dependencias en `pyproject.toml`.
 
 ## 🛠️ Instalación (PowerShell)
+
+Este proyecto utiliza UV como gestor de paquetes para instalar dependencias definidas en `pyproject.toml`. A continuación se muestran instrucciones recomendadas. Si prefieres, mantengo la alternativa con `pip` más abajo.
 
 Recomendado: crear un entorno virtual antes de instalar paquetes.
 
@@ -29,6 +33,22 @@ Recomendado: crear un entorno virtual antes de instalar paquetes.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
+# Instala UV (si no lo tienes). Dependiendo de tu entorno, puedes usar pip/pipx o el instalador oficial de UV.
+pip install uv
+
+# Instalar dependencias desde pyproject.toml usando UV
+uv install
+
+# Ejecutar el script dentro del entorno administrado por UV
+uv run python main.py
+```
+
+Notas sobre UV (asunción): para actualizar este README he asumido que el flujo básico de UV en este proyecto es `uv install` para sincronizar/instalar las dependencias desde `pyproject.toml` y `uv run <comando>` para ejecutar comandos dentro del entorno que UV gestiona. Si tu instalación de UV usa otros comandos (por ejemplo `uv sync` o `uv shell`), reemplázalos aquí.
+
+Alternativa con pip (si no usas UV):
+
+```powershell
+# (opcional) activar entorno virtual
 pip install rich numpy pillow pycuda
 # Instala CuPy según tu versión de CUDA (opcional):
 # Para CUDA 12.x
@@ -36,8 +56,6 @@ pip install cupy-cuda12x
 # O para CUDA 11.x
 # pip install cupy-cuda11x
 ```
-
-Nota: la instalación de `cupy-cuda*` requiere que el sistema tenga CUDA y controladores compatibles instalados. Si no tienes CUDA, el script ejecutará los benchmarks en CPU con NumPy.
 
 ## ▶️ Uso
 

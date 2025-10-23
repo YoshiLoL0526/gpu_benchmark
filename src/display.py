@@ -71,12 +71,14 @@ def display_results(results, score):
     table.add_column("Unidad", style="yellow", justify="left", width=15)
     table.add_row(
         "Multiplicación de Matrices (2048x2048)",
-        f"{results['matrix_mult']*1000:.2f}",
+        f"{results['matrix_mult'] * 1000:.2f}",
         "ms",
     )
     table.add_row("  └─ Rendimiento", f"{results['matrix_gflops']:.2f}", "GFLOPS")
     table.add_row(
-        "Operaciones Vectoriales (50M elem)", f"{results['vector_ops']*1000:.2f}", "ms"
+        "Operaciones Vectoriales (50M elem)",
+        f"{results['vector_ops'] * 1000:.2f}",
+        "ms",
     )
     table.add_row(
         "Ancho de Banda de Memoria (1GB)", f"{results['memory_bw']:.2f}", "GB/s"
@@ -84,7 +86,7 @@ def display_results(results, score):
     table.add_row(
         "Cálculos Intensivos (10M x 100)", f"{results['compute']:.4f}", "segundos"
     )
-    table.add_row("FFT (16M puntos)", f"{results['fft']*1000:.2f}", "ms")
+    table.add_row("FFT (16M puntos)", f"{results['fft'] * 1000:.2f}", "ms")
     table.add_row(
         "[bold]SCORE TOTAL[/bold]",
         f"[bold]{score:,}[/bold]",
